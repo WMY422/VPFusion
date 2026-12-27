@@ -161,12 +161,6 @@ class OverlapPatchEmbed(nn.Module):
 # ============================================================
 
 class DegradationIrrelevantBranch(nn.Module):
-    """
-    Replaces the original 'base' branch.
-
-    It learns the relatively stable content structure that should remain after
-    removing degradation.
-    """
 
     def __init__(self, dim=64, num_blocks=2, heads=4):
         super().__init__()
@@ -233,11 +227,6 @@ class DegradationNode(nn.Module):
 
 
 class DegradationRelatedBranch(nn.Module):
-    """
-    Replaces the original 'detail' branch.
-
-    It learns the degradation-related component F_deg.
-    """
 
     def __init__(self, dim=64, num_layers=3):
         super().__init__()
@@ -435,9 +424,7 @@ class Stage1Net(nn.Module):
         self.dim = int(dim)
         self.field_down = int(field_down)
 
-        # Shared full-resolution encoder.
-        # 默认输入为 7 通道：[IR_deg(1), VIS_deg(3), Finit_deg(3)]，
-        # 这样 M 分支能直接看到模态特异退化，不再只依赖平均后的 finit_deg。
+
         self.patch_embed = OverlapPatchEmbed(in_ch=self.in_ch, dim=dim, bias=False)
 
         self.shared_encoder = nn.Sequential(
@@ -518,8 +505,6 @@ class Stage1Net(nn.Module):
         return self.deg_res_decoder(f_deg)
 
     def _fusion_ref(self, x):
-        # clean_hat/deg_hat 仍然是 RGB 伪融合图空间的 3 通道输出。
-        # 7 通道输入时，最后 3 个通道就是原始 finit_deg，用它作为 residual ref。
         if x.size(1) == 7:
             return x[:, 4:7]
         if x.size(1) == 3:
