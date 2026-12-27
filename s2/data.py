@@ -112,8 +112,6 @@ class Stage2Dataset(Dataset):
             deg_name = self._select_deg_name(index)
             return make_recipe(self.deg_names, force_names=deg_name, max_degs=1), deg_name
         if self.mode == "mixed":
-            # mixed oracle A 阶段严格生成 2 个退化：
-            # 50% VIS+VIS，40% VIS+IR，10% IR+IR；不再随机生成 1 个或 3 个。
             rng = random.Random(self.seed + self.epoch * 1000003 + int(index))
             deg_names = _sample_two_deg_names(rng, self.deg_names)
             return make_recipe(self.deg_names, force_names=deg_names, max_degs=2, rng=rng, strong_prob=0.08), None
