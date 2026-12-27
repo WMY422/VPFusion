@@ -358,16 +358,6 @@ def main():
                 cross_steps += 1
             global_step += 1
 
-            # if step % 20 == 0:
-            #     print(
-            #         f"[Stage1][E{epoch:03d} S{step:04d}] "
-            #         f"loss={get_log_value(logs, 'loss'):.4f} "
-            #         f"decomp={get_log_value(logs, 'l_decomp'):.4f} "
-            #         f"field={get_log_value(logs, 'l_field'):.4f} "
-            #         f"cls={get_log_value(logs, 'l_cls'):.4f} "
-            #         f"map={get_log_value(logs, 'l_map'):.4f}"
-            #     )
-
         avg = epoch_loss / max(len(loader), 1)
         avg_cross = epoch_cross_loss / max(cross_steps, 1)
         print(
