@@ -260,7 +260,6 @@ class S2Net(nn.Module):
                 route[rows] = 0.0
                 route[rows[:, None], idx] = 1.0
         else:
-            # 推理和 predicted routing 默认只取 Top-3；更多退化先留给后续消融。
             idx = score.topk(max_active, dim=1).indices
             route = torch.zeros_like(score)
             route.scatter_(1, idx, 1.0)
